@@ -188,7 +188,7 @@ export default function ProjectsPage() {
             id="projects-grid-heading"
             eyebrow="Conferences & Corporate"
             title="Meetings, Conferences & Landmark Events"
-            text="Multi-room conferences, annual meetings and milestone celebrations, planned and run by a crew that has done it for over 30 years."
+            text="Multi-room conferences, annual meetings and milestone celebrations, planned and run by a crew that has done it for over 35 years."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project) => (
