@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { validateSubmission } from '@/lib/forms';
 import { customerConfirmation, teamNotification } from '@/lib/email/templates';
-import { fromAddress, getTransport, mailConfigured, sendConfirmations, teamInbox } from '@/lib/email/mailer';
+import { fromAddress, getTransport, mailConfigured, sendConfirmations, teamInbox, smtpHint } from '@/lib/email/mailer';
 import { PHONE } from '@/lib/constants';
 
 export const runtime = 'nodejs';
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
       text: team.text,
     });
   } catch (err) {
-    console.error('[contact] Failed to send team notification:', err);
+    console.error('[contact] Failed to send team notification:', err, smtpHint(err));
     return json({ ok: false, error: `We couldn't send your message just now. Please try again, or call us at ${PHONE}.` }, 502);
   }
 
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       });
     } catch (err) {
       // The team already has the request, so the visitor still sees success.
-      console.error('[contact] Failed to send confirmation email:', err);
+      console.error('[contact] Failed to send confirmation email:', err, smtpHint(err));
     }
   }
 
